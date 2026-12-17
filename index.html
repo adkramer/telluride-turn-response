@@ -1,0 +1,2041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d1013">
+<title>Dec 17 · Turn Response Gallery</title>
+<style>
+  :root {
+    --bg: #0d1013;
+    --panel: #14191e;
+    --panel-deep: #0f1317;
+    --well: #0b0e11;
+    --line: #273039;
+    --line-strong: #3c4853;
+    --text: #e9edf0;
+    --text-soft: #c9d0d6;
+    --muted: #9aa5af;
+    --faint: #707c87;
+    --ink: #f3f1ea;
+    --ink-ink: #101316;
+    --focus: #f3f1ea;
+    --radius-xl: 20px;
+    --radius-lg: 14px;
+    --radius-md: 11px;
+    --radius-sm: 8px;
+    --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+    --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "Cascadia Mono", "SFMono-Regular", "Segoe UI Mono", Consolas, "Liberation Mono", monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(1040px 540px at 9% -9%, rgba(243, 241, 234, .075), transparent 62%),
+      radial-gradient(920px 480px at 96% -5%, rgba(112, 136, 162, .10), transparent 58%),
+      var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  [hidden] { display: none !important; }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  button { font: inherit; }
+  ::selection { background: rgba(243, 241, 234, .24); color: #fff; }
+
+  .skip-link {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 20;
+    padding: 9px 13px;
+    border-radius: 8px;
+    background: var(--ink);
+    color: var(--ink-ink);
+    font-weight: 600;
+    text-decoration: none;
+    transform: translateY(-180%);
+    transition: transform .16s ease;
+  }
+  .skip-link:focus { transform: translateY(0); outline: 2px solid #fff; outline-offset: 2px; }
+
+  .shell {
+    width: min(100%, 1480px);
+    margin-inline: auto;
+    padding: 26px clamp(16px, 3.2vw, 44px) 36px;
+  }
+
+  /* Masthead */
+  .masthead {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 4px 0 24px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 10px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: .16em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+  .eyebrow::before {
+    content: "";
+    flex: none;
+    width: 22px;
+    height: 1px;
+    background: var(--ink);
+    opacity: .7;
+  }
+  h1 {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: clamp(2.3rem, 4.3vw, 3.75rem);
+    font-weight: 500;
+    letter-spacing: -.03em;
+    line-height: .98;
+    text-wrap: balance;
+  }
+  .lede {
+    max-width: 64ch;
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+  .masthead-side {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+  }
+  .masthead-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .spec-line {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 7px;
+    margin: 0;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: .065em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+  .spec-line .dot { color: var(--faint); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 13px;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .018));
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: .01em;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .16s ease, border-color .16s ease, color .16s ease, transform .16s ease, box-shadow .16s ease;
+  }
+  .btn:hover:not(:disabled) {
+    border-color: #5a6774;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .105), rgba(255, 255, 255, .045));
+  }
+  .btn:active:not(:disabled) { transform: translateY(1px); }
+  .btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .btn:disabled { opacity: .36; cursor: not-allowed; }
+  .btn svg { flex: none; width: 16px; height: 16px; }
+  .btn-outline {
+    border-color: rgba(243, 241, 234, .42);
+    background: rgba(243, 241, 234, .035);
+  }
+  .btn-outline:hover:not(:disabled) {
+    border-color: var(--ink);
+    background: rgba(243, 241, 234, .095);
+  }
+  .btn-ghost {
+    border-color: transparent;
+    background: transparent;
+    color: var(--text-soft);
+  }
+  .btn-ghost:hover:not(:disabled) {
+    border-color: var(--line-strong);
+    background: rgba(243, 241, 234, .055);
+    color: var(--ink);
+  }
+  .btn-ghost .jump-arrow {
+    display: inline-block;
+    margin-left: -2px;
+    font-size: 13px;
+    line-height: 1;
+    transform: translateY(-1px);
+  }
+  .btn-primary {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--ink-ink);
+    box-shadow: 0 7px 22px rgba(0, 0, 0, .25);
+  }
+  .btn-primary:hover:not(:disabled) {
+    border-color: #fff;
+    background: #fff;
+    color: #0c0f12;
+  }
+  .btn-compact { padding: 9px 13px; font-size: 12px; }
+  .views-link { gap: 7px; }
+  .views-link .views-tag {
+    padding-left: 7px;
+    border-left: 1px solid rgba(243, 241, 234, .25);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .views-link:hover .views-tag { color: var(--ink); }
+  .views-link .external-icon { width: 13px; height: 13px; opacity: .8; }
+
+  .noscript {
+    margin: 0 0 18px;
+    padding: 12px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md);
+    background: rgba(243, 241, 234, .06);
+    color: var(--text);
+    font-size: 13px;
+  }
+  .noscript a { color: var(--ink); }
+
+  /* Workspace */
+  .workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 388px;
+    gap: 18px;
+    align-items: start;
+  }
+
+  .player-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    background: linear-gradient(180deg, #14191e 0%, #101418 100%);
+    box-shadow: 0 26px 72px rgba(0, 0, 0, .32), inset 0 1px 0 rgba(255, 255, 255, .035);
+  }
+
+  .stage {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+    background: #030405;
+  }
+  .stage:focus { outline: none; }
+  .stage video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    object-fit: contain;
+    cursor: pointer;
+  }
+  .stage.is-unavailable video { cursor: default; }
+
+  .stage-message {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 22px;
+    background:
+      radial-gradient(620px 260px at 50% 42%, rgba(255, 255, 255, .035), transparent 72%),
+      #050709;
+    color: var(--text);
+    text-align: center;
+  }
+  .spinner {
+    width: 25px;
+    height: 25px;
+    margin-bottom: 5px;
+    border: 2px solid rgba(243, 241, 234, .16);
+    border-top-color: var(--ink);
+    border-radius: 50%;
+    animation: spin .85s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .msg-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 3px;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .025);
+    color: var(--muted);
+  }
+  .msg-icon svg { width: 19px; height: 19px; }
+  #msgTitle {
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -.01em;
+    line-height: 1.2;
+  }
+  #msgText {
+    max-width: 54ch;
+    margin: 0;
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+  #msgText code {
+    padding: 1px 5px;
+    border: 1px solid rgba(255, 255, 255, .085);
+    border-radius: 5px;
+    background: rgba(255, 255, 255, .06);
+    color: #dce1e5;
+    font-family: var(--font-mono);
+    font-size: .94em;
+  }
+  #retryButton { margin-top: 8px; }
+
+  .transport { padding: 16px 18px 14px; }
+
+  .time-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+  }
+  .timecode {
+    display: flex;
+    align-items: baseline;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+  #currentTime {
+    color: var(--ink);
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -.025em;
+  }
+  .time-total { color: var(--muted); font-size: 12.5px; letter-spacing: -.01em; }
+  .time-total::before { content: "/"; margin: 0 6px 0 3px; color: var(--faint); }
+
+  .turn-clock {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px 7px;
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .025);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 9.8px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .05em;
+    line-height: 1.35;
+    text-transform: uppercase;
+  }
+  .turn-clock::before {
+    content: "";
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 2px;
+    background: var(--ink);
+    box-shadow: 0 0 0 3px rgba(243, 241, 234, .10);
+    transform: rotate(45deg);
+  }
+  .turn-clock .sep { color: var(--faint); }
+  .turn-clock strong {
+    color: var(--ink);
+    font-weight: 600;
+    letter-spacing: .025em;
+    text-transform: none;
+  }
+  #turnClockText { display: inline-block; min-width: 48px; text-align: right; }
+
+  /* Scrubber */
+  .timeline {
+    position: relative;
+    height: 48px;
+    margin: 6px 0 4px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    outline: none;
+    touch-action: none;
+    user-select: none;
+  }
+  .timeline.is-disabled { opacity: .42; cursor: not-allowed; }
+  .timeline:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+  .timeline-track {
+    position: absolute;
+    top: 30px;
+    right: 0;
+    left: 0;
+    height: 4px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #2a323a;
+    pointer-events: none;
+  }
+  .timeline-fill {
+    width: 0%;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--ink);
+  }
+  .timeline-marker {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--turn-pos, 40%);
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 0;
+    pointer-events: none;
+  }
+  .marker-label {
+    padding: 1px 5px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: #111519;
+    color: #b9c2ca;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: .06em;
+    line-height: 14px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .marker-stem {
+    flex: 1;
+    width: 1px;
+    margin-top: 2px;
+    background: repeating-linear-gradient(to bottom, #8995a1 0 2px, transparent 2px 4px);
+    opacity: .9;
+  }
+  .timeline-thumb {
+    position: absolute;
+    top: 25px;
+    left: 0%;
+    z-index: 2;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--ink);
+    box-shadow: 0 0 0 3px #111519, 0 0 0 4px rgba(243, 241, 234, .26);
+    pointer-events: none;
+    transform: translateX(-50%);
+    transition: transform .14s ease;
+  }
+  .timeline:not(.is-disabled):hover .timeline-thumb,
+  .timeline.is-dragging .timeline-thumb { transform: translateX(-50%) scale(1.16); }
+
+  /* Transport controls */
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px 9px;
+    margin-top: 2px;
+  }
+  .control-group { display: flex; align-items: center; gap: 6px; }
+  .control-group + .control-group {
+    margin-left: 1px;
+    padding-left: 9px;
+    border-left: 1px solid var(--line);
+  }
+  .play-button { min-width: 84px; }
+  .play-button .icon-pause { display: none; }
+  .play-button.is-playing .icon-play { display: none; }
+  .play-button.is-playing .icon-pause { display: block; }
+
+  .speed-group {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: auto;
+    padding: 3px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: var(--well);
+  }
+  .speed-btn {
+    min-width: 44px;
+    padding: 7px 8px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    line-height: 1;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease, color .15s ease;
+  }
+  .speed-btn:hover { background: rgba(255, 255, 255, .055); color: var(--ink); }
+  .speed-btn[aria-pressed="true"] {
+    border-color: #3f4b57;
+    background: #222a32;
+    color: var(--ink);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .24);
+  }
+  .speed-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  .key-hints {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 15px;
+    margin-top: 12px;
+    padding-top: 11px;
+    border-top: 1px solid rgba(255, 255, 255, .055);
+    color: var(--faint);
+    font-size: 10.5px;
+    line-height: 1.5;
+  }
+  .key-hints span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+  kbd {
+    display: inline-block;
+    min-width: 18px;
+    padding: 1px 5px;
+    border: 1px solid var(--line);
+    border-bottom-color: #3e4954;
+    border-radius: 4px;
+    background: var(--well);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    line-height: 1.45;
+    text-align: center;
+  }
+
+  /* Details panel */
+  .details-card {
+    min-width: 0;
+    padding: 20px 20px 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    background: linear-gradient(180deg, #151a1f 0%, #11151a 100%);
+    box-shadow: 0 26px 72px rgba(0, 0, 0, .22), inset 0 1px 0 rgba(255, 255, 255, .03);
+  }
+  .detail-main, .detail-guide-col { min-width: 0; }
+
+  .detail-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .detail-head .eyebrow { margin-bottom: 7px; }
+  #detailTitle {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 27px;
+    font-weight: 500;
+    letter-spacing: -.018em;
+    line-height: 1.08;
+  }
+  .pill {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    margin-top: 21px;
+    padding: 5px 9px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .035);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .085em;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .pill::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--ink);
+  }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 9px;
+    margin-top: 15px;
+  }
+  .stat {
+    min-width: 0;
+    padding: 10px 11px 11px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: rgba(4, 7, 10, .28);
+  }
+  .stat-mode { grid-column: 1 / -1; }
+  .stat-label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--faint);
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+  .stat-value {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--ink);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.1;
+  }
+  .stat-value .unit {
+    margin-left: 1px;
+    color: var(--muted);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: .04em;
+  }
+  .dir-icon { flex: none; width: 15px; height: 15px; }
+  .dir-icon.is-left { transform: scaleX(-1); }
+  .stat-dir-icon { width: 17px; height: 17px; }
+  .mode-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+  .mode-line strong { color: var(--ink); font-size: 15px; font-weight: 600; line-height: 1.2; }
+  .flag {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 7px;
+    border: 1px solid rgba(243, 241, 234, .28);
+    border-radius: 6px;
+    background: rgba(243, 241, 234, .075);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .07em;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .timing-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .timing-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 29px;
+    height: 29px;
+    margin-top: 1px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .02);
+    color: var(--muted);
+  }
+  .timing-icon svg { width: 14px; height: 14px; }
+  .timing-text strong {
+    display: block;
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .timing-text span {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 11.8px;
+    line-height: 1.55;
+  }
+
+  .guide {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .guide h3 {
+    margin: 0 0 9px;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 500;
+    letter-spacing: -.012em;
+    line-height: 1.15;
+  }
+  .guide p {
+    max-width: 68ch;
+    margin: 0 0 9px;
+    color: var(--muted);
+    font-size: 12.7px;
+    line-height: 1.58;
+  }
+  .guide p strong { color: var(--text-soft); font-weight: 600; }
+  .guide .guide-not {
+    margin: 10px 0 13px;
+    padding: 9px 11px;
+    border-left: 2px solid var(--ink);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    background: rgba(243, 241, 234, .055);
+    color: var(--text-soft);
+    font-size: 12.4px;
+    line-height: 1.55;
+  }
+
+  .legend { display: grid; gap: 1px; margin: 0; padding: 0; list-style: none; }
+  .legend li {
+    display: grid;
+    grid-template-columns: 13px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 9px;
+    padding: 5px 2px;
+  }
+  .swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    background: var(--swatch);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .16), 0 0 11px -2px var(--swatch);
+  }
+  .legend-name { color: #d5dce1; font-size: 12.4px; line-height: 1.38; }
+  .legend-name strong { color: var(--ink); font-weight: 600; }
+  .hex {
+    color: var(--faint);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: .01em;
+    white-space: nowrap;
+  }
+
+  .source-meta {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+  .source-meta summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 2px 0;
+    border-radius: 6px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    list-style: none;
+    cursor: pointer;
+  }
+  .source-meta summary::-webkit-details-marker { display: none; }
+  .source-meta summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .summary-label { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
+  .summary-label::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border: 1px solid var(--ink);
+    border-radius: 1px;
+    transform: rotate(45deg);
+  }
+  .summary-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--faint);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .04em;
+  }
+  .summary-hint svg { width: 13px; height: 13px; transition: transform .18s ease; }
+  .source-meta[open] .summary-hint svg { transform: rotate(180deg); }
+  .raw-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 14px;
+    margin: 10px 0 0;
+    padding: 8px 11px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: rgba(4, 7, 10, .3);
+  }
+  .raw-item {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, .045);
+  }
+  .raw-item dt {
+    overflow: hidden;
+    color: var(--faint);
+    font-family: var(--font-mono);
+    font-size: 9.8px;
+    letter-spacing: .025em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .raw-item dd {
+    margin: 0;
+    color: #d8dee3;
+    font-family: var(--font-mono);
+    font-size: 10.2px;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  /* Clip selector */
+  .selector {
+    margin-top: clamp(28px, 3.8vw, 42px);
+    padding-top: clamp(22px, 2.8vw, 30px);
+    border-top: 1px solid var(--line);
+  }
+  .section-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px 28px;
+    margin-bottom: 20px;
+  }
+  .section-heading h2 {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: clamp(1.95rem, 3vw, 2.6rem);
+    font-weight: 500;
+    letter-spacing: -.022em;
+    line-height: 1;
+  }
+  .section-heading p {
+    max-width: 58ch;
+    margin: 0;
+    color: var(--muted);
+    font-size: 13.2px;
+    line-height: 1.6;
+  }
+  .section-heading p strong { color: var(--text-soft); font-weight: 600; }
+
+  .selector-group + .selector-group { margin-top: 22px; }
+  .group-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 10px;
+    margin-bottom: 10px;
+  }
+  .group-head h3 {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -.012em;
+    line-height: 1.2;
+  }
+  .group-count {
+    color: var(--faint);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .09em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+  .group-hint { margin-left: auto; color: var(--muted); font-size: 11.8px; line-height: 1.4; }
+  .group-hint strong { color: var(--text-soft); font-weight: 600; }
+
+  .clip-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .clip-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    min-height: 140px;
+    padding: 13px 13px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .01)), #12161a;
+    color: inherit;
+    font-family: var(--font-sans);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color .16s ease, background .16s ease, transform .16s ease, box-shadow .16s ease;
+  }
+  .clip-card:hover {
+    border-color: #4d5a67;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02)), #151a1f;
+    transform: translateY(-1px);
+  }
+  .clip-card:active { transform: translateY(0); }
+  .clip-card:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .clip-card[aria-current="true"] {
+    border-color: var(--ink);
+    background: linear-gradient(180deg, rgba(243, 241, 234, .115), rgba(243, 241, 234, .035)), #181d22;
+    box-shadow: 0 0 0 1px rgba(243, 241, 234, .24), 0 11px 26px rgba(0, 0, 0, .22);
+  }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .card-case {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -.01em;
+    line-height: 1;
+  }
+  .clip-card[aria-current="true"] .card-case::after {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--ink);
+    box-shadow: 0 0 0 3px rgba(243, 241, 234, .13);
+  }
+  .card-dir {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--muted);
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .clip-card[aria-current="true"] .card-dir { color: #dfe3e7; }
+  .card-speed { display: flex; align-items: baseline; gap: 5px; margin-top: 1px; }
+  .card-speed .num {
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -.04em;
+    line-height: 1;
+  }
+  .card-speed .unit {
+    color: var(--faint);
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: .05em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .card-foot {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    width: 100%;
+    margin-top: auto;
+    padding-top: 9px;
+    border-top: 1px solid rgba(255, 255, 255, .07);
+  }
+  .card-mode {
+    color: var(--muted);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: .01em;
+    line-height: 1.25;
+  }
+  .clip-card[aria-current="true"] .card-mode { color: #dfe3e7; }
+  .card-foot .flag { padding: 3px 6px; font-size: 8.5px; letter-spacing: .06em; }
+
+  /* Footer */
+  .page-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 20px;
+    margin-top: 30px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    color: var(--faint);
+    font-size: 11px;
+    line-height: 1.6;
+  }
+  .page-foot p { margin: 0; }
+  .page-foot code { color: var(--muted); font-family: var(--font-mono); font-size: 10.5px; }
+  .page-foot a { color: var(--muted); text-decoration: none; }
+  .page-foot a:hover { color: var(--ink); }
+  .page-foot a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+
+  /* Stacked workspace */
+  @media (max-width: 1279px) {
+    .workspace { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 1279px) and (min-width: 900px) {
+    .details-card {
+      display: grid;
+      grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+      gap: 0 26px;
+      align-items: start;
+    }
+    .detail-guide-col {
+      padding-left: 26px;
+      border-left: 1px solid var(--line);
+    }
+    .guide { margin-top: 0; padding-top: 0; border-top: 0; }
+  }
+  @media (max-width: 1160px) {
+    .clip-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .group-hint { flex-basis: 100%; margin-left: 0; }
+  }
+  @media (max-width: 860px) {
+    .masthead { flex-direction: column; align-items: flex-start; gap: 17px; padding-bottom: 21px; }
+    .masthead-side { align-items: flex-start; }
+    .masthead-actions { justify-content: flex-start; }
+    .spec-line { justify-content: flex-start; }
+  }
+  @media (max-width: 430px) {
+    .views-link .views-tag { display: none; }
+  }
+  @media (max-width: 720px) {
+    .controls { gap: 8px 8px; }
+    .control-group { flex-wrap: wrap; }
+    .control-group + .control-group { margin-left: 0; padding-left: 0; border-left: 0; }
+    .speed-group { flex: 1 1 100%; margin-left: 0; }
+    .speed-btn { flex: 1; padding: 9px 6px; }
+    .key-hints { display: none; }
+    .clip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pill { margin-top: 18px; }
+    .section-heading { align-items: flex-start; flex-direction: column; }
+  }
+  @media (max-width: 560px) {
+    .shell { padding-top: 20px; padding-bottom: 28px; }
+    .transport { padding: 14px 13px 12px; }
+    .details-card { padding: 17px 15px 15px; }
+    .btn { padding: 10px 10px; font-size: 12px; }
+    .btn svg { width: 15px; height: 15px; }
+    .control-group { width: 100%; }
+    .control-group .btn { flex: 1 1 auto; }
+    .play-button { flex: 1.08 1 auto; }
+    .clip-card { padding: 12px 11px 11px; min-height: 136px; }
+    .card-case { font-size: 21px; }
+    .card-speed .num { font-size: 20px; }
+    .card-foot .flag { font-size: 8px; padding: 3px 5px; }
+  }
+  @media (max-width: 370px) {
+    .clip-grid { grid-template-columns: 1fr; }
+    .clip-card { min-height: 0; }
+    .turn-clock { border-radius: 12px; justify-content: flex-start; }
+    .raw-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: .001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+<body id="top">
+<a class="skip-link" href="#clips">Skip to clip selector</a>
+
+<div class="shell">
+  <header class="masthead">
+    <div>
+      <p class="eyebrow">Model Evaluation · Results · Dec 17</p>
+      <h1>Turn response gallery</h1>
+      <p class="lede">Twelve 10-second clips for comparing lateral acceleration requests at camera time with actual measured motion.</p>
+    </div>
+    <div class="masthead-side">
+      <div class="masthead-actions">
+        <a class="btn btn-ghost" href="#clips" title="Jump to the clip selector">
+          <span>Browse clips</span>
+          <span class="jump-arrow" aria-hidden="true">↓</span>
+        </a>
+        <a class="btn btn-outline views-link" href="views.jpg" target="_blank" rel="noopener" title="Open views.jpg in a new tab" aria-label="Open views.jpg contact sheet in a new tab">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+            <circle cx="8.5" cy="9.5" r="1.5"></circle>
+            <path d="m21 15-5-5L5 20"></path>
+          </svg>
+          <span>Open views.jpg</span>
+          <span class="views-tag">12-view sheet</span>
+          <svg class="external-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 5h5v5M19 5l-8 8"></path>
+            <path d="M9 7H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-3"></path>
+          </svg>
+        </a>
+      </div>
+      <p class="spec-line">
+        <span>16:9</span><span class="dot" aria-hidden="true">·</span>
+        <span>H.264</span><span class="dot" aria-hidden="true">·</span>
+        <span>20 fps</span><span class="dot" aria-hidden="true">·</span>
+        <span>10 s clips</span>
+      </p>
+    </div>
+  </header>
+
+  <noscript>
+    <p class="noscript">This gallery needs JavaScript to load clips and operate the custom player. The static reference sheet is available at <a href="views.jpg">views.jpg</a>.</p>
+  </noscript>
+
+  <main>
+    <section class="workspace" aria-label="Clip player and overlay guide">
+      <div class="player-card">
+        <div class="stage" id="stage" tabindex="-1">
+          <video id="video" playsinline preload="auto" aria-label="Selected turn clip"></video>
+
+          <div class="stage-message" id="stageMessage" data-state="loading">
+            <div class="spinner" id="msgSpinner" aria-hidden="true"></div>
+            <div class="msg-icon" id="msgIcon" hidden aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4"></path>
+              </svg>
+            </div>
+            <strong id="msgTitle" role="status">Loading clip…</strong>
+            <p id="msgText">Preparing the 10-second clip.</p>
+            <button class="btn btn-outline btn-compact" id="retryButton" type="button" hidden>Retry loading</button>
+          </div>
+        </div>
+
+        <div class="transport">
+          <div class="time-row">
+            <div class="timecode" aria-label="Clip time">
+              <span id="currentTime">0:00.00</span>
+              <span class="time-total"><span id="duration">0:10.00</span></span>
+            </div>
+            <div class="turn-clock" title="Current clip time relative to the measured-turn time zero at about 4 seconds">
+              <span>measured turn t₀ ≈ 4 s</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <strong><span id="turnClockText">−4.00 s</span> from t₀</strong>
+            </div>
+          </div>
+
+          <div class="timeline is-disabled" id="timeline" role="slider" tabindex="-1" aria-label="Clip position" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" aria-valuetext="0:00.00" aria-disabled="true">
+            <div class="timeline-marker" aria-hidden="true">
+              <span class="marker-label">turn t₀ ≈ 4 s</span>
+              <span class="marker-stem"></span>
+            </div>
+            <div class="timeline-track" aria-hidden="true"><div class="timeline-fill" id="timelineFill"></div></div>
+            <div class="timeline-thumb" id="timelineThumb" aria-hidden="true"></div>
+          </div>
+
+          <div class="controls">
+            <div class="control-group" role="group" aria-label="Clip navigation and play">
+              <button class="btn" id="prevButton" type="button" aria-label="Previous clip" title="Previous clip ([)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m11 7-5 5 5 5M18 7l-5 5 5 5"></path>
+                </svg>
+                <span>Previous</span>
+              </button>
+              <button class="btn btn-primary play-button" id="playButton" type="button" disabled aria-label="Play clip" title="Play (Space or K)">
+                <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5z" fill="currentColor"></path></svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"></path></svg>
+                <span id="playLabel">Play</span>
+              </button>
+              <button class="btn" id="nextButton" type="button" aria-label="Next clip" title="Next clip (])">
+                <span>Next</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 7 5 5-5 5M13 7l5 5-5 5"></path>
+                </svg>
+              </button>
+            </div>
+
+            <div class="control-group" role="group" aria-label="Review controls">
+              <button class="btn" id="replayButton" type="button" disabled aria-label="Replay clip from start" title="Replay from start (R)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4.5 11a7.5 7.5 0 1 1 2.2 5.8"></path>
+                  <path d="M4.5 5.5V11h5.5"></path>
+                </svg>
+                <span>Replay</span>
+              </button>
+              <button class="btn" id="stepBackButton" type="button" disabled aria-label="Step back one frame" title="Step back 1 frame (←)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 6v12M18 7l-7 5 7 5V7z"></path>
+                </svg>
+                <span>−1 frame</span>
+              </button>
+              <button class="btn" id="stepForwardButton" type="button" disabled aria-label="Step forward one frame" title="Step forward 1 frame (→)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 6v12M6 7l7 5-7 5V7z"></path>
+                </svg>
+                <span>+1 frame</span>
+              </button>
+            </div>
+
+            <div class="speed-group" id="speedGroup" role="group" aria-label="Playback speed">
+              <button class="speed-btn" type="button" data-speed="0.25" aria-pressed="false" aria-label="0.25x playback speed" title="0.25x speed (1)">0.25×</button>
+              <button class="speed-btn" type="button" data-speed="0.5" aria-pressed="false" aria-label="0.5x playback speed" title="0.5x speed (2)">0.5×</button>
+              <button class="speed-btn" type="button" data-speed="1" aria-pressed="true" aria-label="1x playback speed" title="1x speed (3)">1×</button>
+            </div>
+          </div>
+
+          <div class="key-hints" aria-label="Keyboard shortcuts">
+            <span><kbd>Space</kbd> play / pause</span>
+            <span><kbd>←</kbd><kbd>→</kbd> one frame</span>
+            <span><kbd>R</kbd> replay</span>
+            <span><kbd>[</kbd><kbd>]</kbd> previous / next clip</span>
+            <span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> speed</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="details-card" aria-label="Selected clip details and overlay guide">
+        <div class="detail-main">
+          <div class="detail-head">
+            <div>
+              <p class="eyebrow">Selected clip</p>
+              <h2 id="detailTitle">O1 · Right turn</h2>
+            </div>
+            <span class="pill" id="detailModePill">Manual</span>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat">
+              <span class="stat-label">Direction</span>
+              <strong class="stat-value">
+                <span id="statDirection">Right</span>
+                <svg class="dir-icon stat-dir-icon" id="statDirIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 12h15M13 6l6 6-6 6"></path>
+                </svg>
+              </strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Speed</span>
+              <strong class="stat-value"><span id="statSpeed">44.3</span><span class="unit">mph</span></strong>
+            </div>
+            <div class="stat stat-mode">
+              <span class="stat-label">Drive mode</span>
+              <div class="mode-line">
+                <strong id="statMode">Manual</strong>
+                <span class="flag" id="modeFlag" hidden>Mixed driver press</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="timing-note">
+            <div class="timing-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="8"></circle>
+                <path d="M12 7.5V12l3 2"></path>
+              </svg>
+            </div>
+            <div class="timing-text">
+              <strong>Measured-turn time zero near 4 s</strong>
+              <span>Every clip is 10 s at 20 fps; one frame step is 0.05 s. The timeline marker is t₀ ≈ 4 s, and the turn clock counts from that marker.</span>
+            </div>
+          </div>
+
+          <details class="source-meta">
+            <summary>
+              <span class="summary-label">Source metadata</span>
+              <span class="summary-hint">
+                turns.csv
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+              </span>
+            </summary>
+            <dl class="raw-grid" id="rawGrid"></dl>
+          </details>
+        </div>
+
+        <div class="detail-guide-col">
+          <section class="guide" aria-labelledby="guideTitle">
+            <h3 id="guideTitle">Reading the overlays</h3>
+            <p>Colored indicators are <strong>lateral acceleration requests at camera time</strong>, shown against actual measured motion (white).</p>
+            <p>On the prior comma-assisted drive, measured motion followed the model’s camera frame by roughly <strong>0.39 s</strong>. A request that leads motion by that much may be normal. This is a reference, not a measured delay for these clips.</p>
+            <p><strong>Offline replay, not a device recording of the requests.</strong> Both drives had RDF V2 selected in Dashcam Mode. Across 11 entries its replay crossed the threshold 0.65 s before motion (median), versus 0.35 s for the logged model. Treat timing differences as exploratory. <a href="logged_check.csv">Check each turn</a></p>
+            <p class="guide-not">They are <strong>not wheel angles</strong> and <strong>not predicted vehicle positions</strong>.</p>
+            <ul class="legend" aria-label="Overlay color key">
+              <li><span class="swatch" style="--swatch:#54b5ff" aria-hidden="true"></span><span class="legend-name"><strong>CCM</strong> Crumbly Cheddar</span><code class="hex">#54b5ff</code></li>
+              <li><span class="swatch" style="--swatch:#55dfa6" aria-hidden="true"></span><span class="legend-name"><strong>NDV2</strong> North Dakota v2</span><code class="hex">#55dfa6</code></li>
+              <li><span class="swatch" style="--swatch:#d99aff" aria-hidden="true"></span><span class="legend-name"><strong>LAv2</strong></span><code class="hex">#d99aff</code></li>
+              <li><span class="swatch" style="--swatch:#ff9a55" aria-hidden="true"></span><span class="legend-name"><strong>RDF V2</strong></span><code class="hex">#ff9a55</code></li>
+              <li><span class="swatch" style="--swatch:#ffe164" aria-hidden="true"></span><span class="legend-name"><strong>TSF</strong> Do Over</span><code class="hex">#ffe164</code></li>
+              <li><span class="swatch" style="--swatch:#ffffff" aria-hidden="true"></span><span class="legend-name"><strong>Actual</strong></span><code class="hex">#ffffff</code></li>
+            </ul>
+          </section>
+        </div>
+      </aside>
+    </section>
+
+    <section class="selector" id="clips" aria-labelledby="selectorTitle">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Clip selector</p>
+          <h2 id="selectorTitle">Choose a turn</h2>
+        </div>
+        <p>Each card shows direction, speed and drive mode. <strong>I5</strong> had driver input during entry. The other inbound cases had no recorded steering press from two seconds before to three seconds after onset.</p>
+      </div>
+
+      <div class="selector-group">
+        <div class="group-head">
+          <h3>Manual</h3>
+          <span class="group-count">O1–O6 · 6 clips</span>
+        </div>
+        <div class="clip-grid" id="manualGrid" role="group" aria-label="Manual clips O1 through O6"></div>
+      </div>
+
+      <div class="selector-group">
+        <div class="group-head">
+          <h3>Kia assist</h3>
+          <span class="group-count">I1–I6 · 6 clips</span>
+          <span class="group-hint"><strong>I5</strong> mixed driver press</span>
+        </div>
+        <div class="clip-grid" id="assistGrid" role="group" aria-label="Kia assist clips I1 through I6"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-foot">
+    <p>Independent offline replay · <a href="timing.png">Timing plots</a> · <a href="summary.csv">Summary CSV</a> · <a href="logged_check.csv">Recorded vs. replayed requests</a></p>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // Embedded from turns.csv; the page never fetches the CSV.
+  var CLIPS = [
+    { case: 'O1', segment: 0, turn: 'right', offset_s: 55.15, mph: 44.3, relay_active: 0.0, eps_active: 0.0, cruise: 0.0, press: 0.87, approach: -0.10, peak: 1.52 },
+    { case: 'O2', segment: 1, turn: 'left',  offset_s: 41.45, mph: 32.0, relay_active: 0.0, eps_active: 0.0, cruise: 0.0, press: 0.85, approach: 0.08,  peak: 1.05 },
+    { case: 'O3', segment: 2, turn: 'right', offset_s: 20.10, mph: 44.8, relay_active: 0.0, eps_active: 0.0, cruise: 0.0, press: 0.87, approach: -0.43, peak: 1.00 },
+    { case: 'O4', segment: 2, turn: 'left',  offset_s: 45.80, mph: 48.2, relay_active: 0.0, eps_active: 0.0, cruise: 0.0, press: 0.97, approach: 0.25,  peak: 1.45 },
+    { case: 'O5', segment: 4, turn: 'left',  offset_s: 8.00,  mph: 46.6, relay_active: 0.0, eps_active: 0.0, cruise: 0.0, press: 0.54, approach: 0.09,  peak: 1.23 },
+    { case: 'O6', segment: 5, turn: 'right', offset_s: 3.75,  mph: 46.0, relay_active: 0.0, eps_active: 0.0, cruise: 0.0, press: 0.72, approach: 0.02,  peak: 1.18 },
+    { case: 'I1', segment: 3, turn: 'left',  offset_s: 55.00, mph: 49.0, relay_active: 1.0, eps_active: 1.0, cruise: 1.0, press: 0.00, approach: 0.17,  peak: 1.43 },
+    { case: 'I2', segment: 4, turn: 'right', offset_s: 34.70, mph: 49.2, relay_active: 1.0, eps_active: 1.0, cruise: 1.0, press: 0.00, approach: -0.05, peak: 1.04 },
+    { case: 'I3', segment: 6, turn: 'right', offset_s: 11.30, mph: 49.9, relay_active: 1.0, eps_active: 1.0, cruise: 0.0, press: 0.00, approach: -0.01, peak: 1.61 },
+    { case: 'I4', segment: 6, turn: 'left',  offset_s: 29.90, mph: 48.7, relay_active: 1.0, eps_active: 1.0, cruise: 0.0, press: 0.00, approach: 0.08,  peak: 1.70 },
+    { case: 'I5', segment: 7, turn: 'right', offset_s: 6.35,  mph: 47.0, relay_active: 1.0, eps_active: 1.0, cruise: 0.0, press: 0.43, approach: -0.01, peak: 2.37 },
+    { case: 'I6', segment: 7, turn: 'left',  offset_s: 36.35, mph: 45.9, relay_active: 1.0, eps_active: 1.0, cruise: 0.0, press: 0.00, approach: 0.11,  peak: 1.71 }
+  ];
+
+  var RAW_FIELDS = [
+    { key: 'case', label: 'case' },
+    { key: 'segment', label: 'segment' },
+    { key: 'turn', label: 'turn' },
+    { key: 'offset_s', label: 'offset_s', digits: 2 },
+    { key: 'mph', label: 'mph', digits: 1 },
+    { key: 'relay_active', label: 'relay_active', digits: 1 },
+    { key: 'eps_active', label: 'eps_active', digits: 1 },
+    { key: 'cruise', label: 'cruise', digits: 1 },
+    { key: 'press', label: 'press', digits: 2 },
+    { key: 'approach', label: 'approach', digits: 2 },
+    { key: 'peak', label: 'peak', digits: 2 }
+  ];
+
+  var CLIP_DIR = 'Clips/';
+  var FPS = 20;
+  var EXPECTED_DURATION = 10;
+  var TURN_ZERO = 4;
+  var SPEEDS = [0.25, 0.5, 1];
+
+  function $(id) { return document.getElementById(id); }
+
+  var stage = $('stage');
+  var video = $('video');
+  var stageMessage = $('stageMessage');
+  var msgSpinner = $('msgSpinner');
+  var msgIcon = $('msgIcon');
+  var msgTitle = $('msgTitle');
+  var msgText = $('msgText');
+  var retryButton = $('retryButton');
+
+  var playButton = $('playButton');
+  var playLabel = $('playLabel');
+  var prevButton = $('prevButton');
+  var nextButton = $('nextButton');
+  var replayButton = $('replayButton');
+  var stepBackButton = $('stepBackButton');
+  var stepForwardButton = $('stepForwardButton');
+  var speedButtons = Array.prototype.slice.call(document.querySelectorAll('.speed-btn'));
+
+  var currentTimeEl = $('currentTime');
+  var durationEl = $('duration');
+  var turnClockText = $('turnClockText');
+  var timeline = $('timeline');
+  var timelineFill = $('timelineFill');
+  var timelineThumb = $('timelineThumb');
+
+  var detailTitle = $('detailTitle');
+  var detailModePill = $('detailModePill');
+  var statDirection = $('statDirection');
+  var statDirIcon = $('statDirIcon');
+  var statSpeed = $('statSpeed');
+  var statMode = $('statMode');
+  var modeFlag = $('modeFlag');
+  var rawGrid = $('rawGrid');
+
+  var manualGrid = $('manualGrid');
+  var assistGrid = $('assistGrid');
+  var cards = [];
+
+  var selected = 0;
+  var speed = 1;
+  var state = 'loading'; // 'loading' | 'ready' | 'error'
+  var pendingAutoplay = false;
+  var dragState = null;
+  var rafId = 0;
+
+  function clamp(value, min, max) {
+    return Math.min(Math.max(value, min), max);
+  }
+
+  function isAssist(clip) {
+    return clip.case.charAt(0) === 'I';
+  }
+
+  function modeLabel(clip) {
+    return isAssist(clip) ? 'Kia assist' : 'Manual';
+  }
+
+  function directionLabel(clip) {
+    return clip.turn === 'right' ? 'Right' : 'Left';
+  }
+
+  function formatMph(value) {
+    return Number(value).toFixed(1);
+  }
+
+  function formatRawValue(clip, field) {
+    var value = clip[field.key];
+    if (typeof field.digits === 'number') {
+      return Number(value).toFixed(field.digits);
+    }
+    return String(value);
+  }
+
+  function formatTime(seconds) {
+    var safe = Math.max(0, Number.isFinite(seconds) ? seconds : 0);
+    var totalCs = Math.round(safe * 100);
+    var minutes = Math.floor(totalCs / 6000);
+    var secs = Math.floor((totalCs % 6000) / 100);
+    var cs = totalCs % 100;
+    return minutes + ':' + String(secs).padStart(2, '0') + '.' + String(cs).padStart(2, '0');
+  }
+
+  function arrowSvg(turn) {
+    return '<svg class="dir-icon' + (turn === 'left' ? ' is-left' : '') + '" viewBox="0 0 24 24" aria-hidden="true">' +
+      '<path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>' +
+      '</svg>';
+  }
+
+  function getDuration() {
+    var d = video.duration;
+    return Number.isFinite(d) && d > 0 ? d : EXPECTED_DURATION;
+  }
+
+  function isAtEnd() {
+    var d = getDuration();
+    return video.ended || (d > 0 && video.currentTime >= d - 0.001);
+  }
+
+  function updateTimelineMarker() {
+    var d = getDuration();
+    timeline.style.setProperty('--turn-pos', (clamp(TURN_ZERO / d, 0, 1) * 100).toFixed(3) + '%');
+  }
+
+  function updateTimeUI(timeOverride) {
+    var d = getDuration();
+    var rawTime = typeof timeOverride === 'number' ? timeOverride : video.currentTime;
+    var t = clamp(Number.isFinite(rawTime) ? rawTime : 0, 0, d);
+    var ratio = d > 0 ? clamp(t / d, 0, 1) : 0;
+    var pct = (ratio * 100).toFixed(3) + '%';
+
+    timelineFill.style.width = pct;
+    timelineThumb.style.left = pct;
+    currentTimeEl.textContent = formatTime(t);
+    durationEl.textContent = formatTime(d);
+
+    var delta = t - TURN_ZERO;
+    var sign = delta > 0.005 ? '+' : (delta < -0.005 ? '−' : '');
+    var clockText = sign + Math.abs(delta).toFixed(2) + ' s';
+    turnClockText.textContent = clockText;
+
+    timeline.setAttribute('aria-valuemin', '0');
+    timeline.setAttribute('aria-valuemax', d.toFixed(2));
+    timeline.setAttribute('aria-valuenow', t.toFixed(2));
+    timeline.setAttribute('aria-valuetext', formatTime(t) + '; ' + clockText + ' from measured turn at about 4 seconds');
+  }
+
+  function buildCards() {
+    manualGrid.innerHTML = '';
+    assistGrid.innerHTML = '';
+
+    CLIPS.forEach(function (clip, index) {
+      var dir = directionLabel(clip);
+      var mode = modeLabel(clip);
+      var isMixed = clip.case === 'I5';
+      var card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'clip-card';
+      card.dataset.index = String(index);
+      card.setAttribute('aria-label', clip.case + ', ' + dir.toLowerCase() + ' turn, ' + formatMph(clip.mph) + ' miles per hour, ' + mode + (isMixed ? ', mixed driver press' : ''));
+      card.innerHTML =
+        '<span class="card-head">' +
+          '<span class="card-case">' + clip.case + '</span>' +
+          '<span class="card-dir"><span>' + dir + '</span>' + arrowSvg(clip.turn) + '</span>' +
+        '</span>' +
+        '<span class="card-speed"><span class="num">' + formatMph(clip.mph) + '</span><span class="unit">mph</span></span>' +
+        '<span class="card-foot">' +
+          '<span class="card-mode">' + mode + '</span>' +
+          (isMixed ? '<span class="flag">Mixed driver press</span>' : '') +
+        '</span>';
+      (isAssist(clip) ? assistGrid : manualGrid).appendChild(card);
+    });
+
+    cards = Array.prototype.slice.call(document.querySelectorAll('.clip-card'));
+  }
+
+  function applyClipDetails() {
+    var clip = CLIPS[selected];
+    var dir = directionLabel(clip);
+    var mode = modeLabel(clip);
+    var isMixed = clip.case === 'I5';
+
+    detailTitle.textContent = clip.case + ' · ' + dir + ' turn';
+    detailModePill.textContent = mode;
+    statDirection.textContent = dir;
+    statDirIcon.classList.toggle('is-left', clip.turn === 'left');
+    statSpeed.textContent = formatMph(clip.mph);
+    statMode.textContent = mode;
+    modeFlag.hidden = !isMixed;
+
+    rawGrid.innerHTML = RAW_FIELDS.map(function (field) {
+      return '<div class="raw-item"><dt>' + field.label + '</dt><dd>' + formatRawValue(clip, field) + '</dd></div>';
+    }).join('');
+
+    video.setAttribute('aria-label', clip.case + ': ' + dir.toLowerCase() + ' turn, ' + formatMph(clip.mph) + ' miles per hour, ' + mode + (isMixed ? ', mixed driver press' : ''));
+  }
+
+  function applySelectedCard() {
+    cards.forEach(function (card, index) {
+      card.setAttribute('aria-current', index === selected ? 'true' : 'false');
+    });
+  }
+
+  function showStageMessage(kind, clip) {
+    stageMessage.hidden = false;
+    stageMessage.dataset.state = kind;
+    stage.classList.toggle('is-unavailable', kind === 'error');
+
+    if (kind === 'loading') {
+      msgSpinner.hidden = false;
+      msgIcon.hidden = true;
+      msgTitle.textContent = 'Loading ' + clip.case + '…';
+      msgText.textContent = 'Preparing the 10-second clip.';
+      retryButton.hidden = true;
+    } else {
+      msgSpinner.hidden = true;
+      msgIcon.hidden = false;
+      msgTitle.textContent = clip.case + ' clip unavailable';
+      msgText.innerHTML = 'Expected <code>' + CLIP_DIR + clip.case + '.mp4</code>, but the browser could not load it. Add the clip or choose another case, then retry.';
+      retryButton.hidden = false;
+    }
+  }
+
+  function updateTransportState() {
+    var ready = state === 'ready';
+    [playButton, replayButton, stepBackButton, stepForwardButton].forEach(function (button) {
+      button.disabled = !ready;
+    });
+    timeline.classList.toggle('is-disabled', !ready);
+    timeline.setAttribute('aria-disabled', ready ? 'false' : 'true');
+    timeline.tabIndex = ready ? 0 : -1;
+  }
+
+  function syncPlayButton() {
+    var playing = state === 'ready' && !video.paused && !video.ended;
+    playButton.classList.toggle('is-playing', playing);
+    playLabel.textContent = playing ? 'Pause' : 'Play';
+    playButton.setAttribute('aria-label', playing ? 'Pause clip' : 'Play clip');
+    playButton.title = playing ? 'Pause (Space or K)' : 'Play (Space or K)';
+  }
+
+  function startTicker() {
+    if (rafId) return;
+    var tick = function () {
+      rafId = 0;
+      if (state !== 'ready' || video.paused || video.ended) return;
+      updateTimeUI();
+      rafId = window.requestAnimationFrame(tick);
+    };
+    rafId = window.requestAnimationFrame(tick);
+  }
+
+  function stopTicker() {
+    if (rafId) {
+      window.cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+  }
+
+  function seekTo(seconds) {
+    if (state !== 'ready') return;
+    var target = clamp(Number(seconds), 0, getDuration());
+    try {
+      video.currentTime = target;
+    } catch (err) {
+      // Ignore transient seek failures while media is changing state.
+    }
+    updateTimeUI(target);
+  }
+
+  function playVideo() {
+    if (state === 'loading') {
+      pendingAutoplay = true;
+      return;
+    }
+    if (state === 'error') {
+      loadSelectedClip({ autoplay: true });
+      return;
+    }
+
+    video.defaultPlaybackRate = speed;
+    video.playbackRate = speed;
+
+    var promise = video.play();
+    if (promise && typeof promise.catch === 'function') {
+      promise.catch(function (err) {
+        if (err && (err.name === 'AbortError' || err.name === 'NotAllowedError')) return;
+        syncPlayButton();
+      });
+    }
+  }
+
+  function togglePlay() {
+    if (state === 'loading') {
+      pendingAutoplay = !pendingAutoplay;
+      return;
+    }
+    if (state === 'error') {
+      loadSelectedClip({ autoplay: true });
+      return;
+    }
+
+    if (video.paused || video.ended) {
+      if (isAtEnd()) seekTo(0);
+      playVideo();
+    } else {
+      video.pause();
+    }
+  }
+
+  function replay() {
+    if (state === 'loading') {
+      pendingAutoplay = true;
+      return;
+    }
+    if (state === 'error') {
+      loadSelectedClip({ autoplay: true });
+      return;
+    }
+    seekTo(0);
+    playVideo();
+  }
+
+  function stepFrame(direction) {
+    if (state !== 'ready') return;
+    video.pause();
+    var d = getDuration();
+    var current = Number.isFinite(video.currentTime) ? video.currentTime : 0;
+    var frame = Math.round(current * FPS);
+    var target = clamp((frame + direction) / FPS, 0, d);
+    seekTo(target);
+  }
+
+  function setSpeed(nextSpeed) {
+    var value = Number(nextSpeed);
+    if (SPEEDS.indexOf(value) === -1) return;
+    speed = value;
+    video.defaultPlaybackRate = speed;
+    video.playbackRate = speed;
+    speedButtons.forEach(function (button) {
+      var active = Number(button.dataset.speed) === speed;
+      button.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
+  function loadSelectedClip(options) {
+    var opts = options || {};
+    var clip = CLIPS[selected];
+
+    pendingAutoplay = Boolean(opts.autoplay);
+    state = 'loading';
+    dragState = null;
+    timeline.classList.remove('is-dragging');
+    stopTicker();
+
+    video.pause();
+    video.defaultPlaybackRate = speed;
+    video.playbackRate = speed;
+
+    showStageMessage('loading', clip);
+    updateTransportState();
+    syncPlayButton();
+    updateTimelineMarker();
+    updateTimeUI(0);
+
+    video.src = CLIP_DIR + clip.case + '.mp4';
+    video.load();
+  }
+
+  function selectClip(index) {
+    var count = CLIPS.length;
+    selected = ((index % count) + count) % count;
+    applyClipDetails();
+    applySelectedCard();
+    loadSelectedClip();
+  }
+
+  function seekFromClientX(clientX) {
+    var rect = timeline.getBoundingClientRect();
+    if (rect.width <= 0) return;
+    var ratio = clamp((clientX - rect.left) / rect.width, 0, 1);
+    seekTo(ratio * getDuration());
+  }
+
+  function endTimelineDrag(event, allowResume) {
+    if (!dragState || (event && event.pointerId !== dragState.pointerId)) return;
+    var shouldResume = Boolean(allowResume && dragState.wasPlaying);
+    try {
+      if (timeline.hasPointerCapture && timeline.hasPointerCapture(dragState.pointerId)) {
+        timeline.releasePointerCapture(dragState.pointerId);
+      }
+    } catch (err) {
+      // Pointer capture may already be gone.
+    }
+    dragState = null;
+    timeline.classList.remove('is-dragging');
+    if (shouldResume && state === 'ready' && !isAtEnd()) playVideo();
+  }
+
+  function handleReady() {
+    if (state === 'error') return;
+
+    if (state !== 'ready') {
+      state = 'ready';
+      video.defaultPlaybackRate = speed;
+      video.playbackRate = speed;
+      stageMessage.hidden = true;
+      stage.classList.remove('is-unavailable');
+      updateTransportState();
+      updateTimelineMarker();
+      updateTimeUI();
+      syncPlayButton();
+    }
+
+    if (pendingAutoplay) {
+      pendingAutoplay = false;
+      playVideo();
+    }
+  }
+
+  function focusStage() {
+    if (typeof stage.focus === 'function') {
+      stage.focus({ preventScroll: true });
+    }
+  }
+
+  // ---- Media events ----
+  video.addEventListener('loadedmetadata', function () {
+    video.defaultPlaybackRate = speed;
+    video.playbackRate = speed;
+    updateTimelineMarker();
+    updateTimeUI();
+    syncPlayButton();
+  });
+
+  video.addEventListener('loadeddata', handleReady);
+  video.addEventListener('canplay', handleReady);
+
+  video.addEventListener('play', function () {
+    syncPlayButton();
+    startTicker();
+  });
+
+  video.addEventListener('pause', function () {
+    stopTicker();
+    syncPlayButton();
+    updateTimeUI();
+  });
+
+  video.addEventListener('ended', function () {
+    stopTicker();
+    updateTimeUI();
+    syncPlayButton();
+  });
+
+  video.addEventListener('seeked', function () {
+    if (state !== 'ready') return;
+    updateTimeUI();
+    syncPlayButton();
+  });
+
+  video.addEventListener('timeupdate', function () {
+    if (state === 'ready') updateTimeUI();
+  });
+
+  video.addEventListener('error', function () {
+    stopTicker();
+    pendingAutoplay = false;
+    dragState = null;
+    timeline.classList.remove('is-dragging');
+    if (state === 'error') return;
+    state = 'error';
+    showStageMessage('error', CLIPS[selected]);
+    updateTransportState();
+    syncPlayButton();
+  });
+
+  // ---- Stage + transport ----
+  stage.addEventListener('click', function (event) {
+    if (event.target && typeof event.target.closest === 'function' && event.target.closest('button')) return;
+    if (state !== 'ready') return;
+    togglePlay();
+  });
+
+  retryButton.addEventListener('click', function () {
+    if (state === 'loading') return;
+    loadSelectedClip();
+  });
+
+  playButton.addEventListener('click', togglePlay);
+
+  replayButton.addEventListener('click', replay);
+
+  prevButton.addEventListener('click', function () {
+    selectClip(selected - 1);
+  });
+
+  nextButton.addEventListener('click', function () {
+    selectClip(selected + 1);
+  });
+
+  stepBackButton.addEventListener('click', function () {
+    stepFrame(-1);
+  });
+
+  stepForwardButton.addEventListener('click', function () {
+    stepFrame(1);
+  });
+
+  speedButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      setSpeed(button.dataset.speed);
+    });
+  });
+
+  timeline.addEventListener('pointerdown', function (event) {
+    if (state !== 'ready') return;
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    event.preventDefault();
+    dragState = {
+      pointerId: event.pointerId,
+      wasPlaying: !video.paused && !video.ended
+    };
+    try {
+      if (timeline.setPointerCapture) timeline.setPointerCapture(event.pointerId);
+    } catch (err) {
+      // Capture is a convenience; seeking still works without it.
+    }
+    timeline.classList.add('is-dragging');
+    if (dragState.wasPlaying) video.pause();
+    seekFromClientX(event.clientX);
+  });
+
+  timeline.addEventListener('pointermove', function (event) {
+    if (!dragState || event.pointerId !== dragState.pointerId) return;
+    event.preventDefault();
+    seekFromClientX(event.clientX);
+  });
+
+  timeline.addEventListener('pointerup', function (event) {
+    endTimelineDrag(event, true);
+  });
+
+  timeline.addEventListener('pointercancel', function (event) {
+    endTimelineDrag(event, false);
+  });
+
+  timeline.addEventListener('lostpointercapture', function (event) {
+    if (!dragState || event.pointerId !== dragState.pointerId) return;
+    dragState = null;
+    timeline.classList.remove('is-dragging');
+  });
+
+  timeline.addEventListener('keydown', function (event) {
+    if (state !== 'ready') return;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowDown') {
+      event.preventDefault();
+      event.stopPropagation();
+      stepFrame(-1);
+    } else if (event.key === 'ArrowRight' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      event.stopPropagation();
+      stepFrame(1);
+    } else if (event.key === 'Home') {
+      event.preventDefault();
+      event.stopPropagation();
+      video.pause();
+      seekTo(0);
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      event.stopPropagation();
+      video.pause();
+      seekTo(getDuration());
+    }
+  });
+
+  // ---- Clip cards ----
+  function handleCardClick(event) {
+    var card = event.target && typeof event.target.closest === 'function' ? event.target.closest('.clip-card') : null;
+    if (!card) return;
+    var index = Number(card.dataset.index);
+    if (!Number.isInteger(index) || index < 0 || index >= CLIPS.length) return;
+
+    var same = index === selected && state !== 'error';
+    if (same) {
+      if (event.detail > 0) focusStage();
+      return;
+    }
+
+    selectClip(index);
+    if (event.detail > 0) focusStage();
+  }
+
+  manualGrid.addEventListener('click', handleCardClick);
+  assistGrid.addEventListener('click', handleCardClick);
+
+  // ---- Keyboard shortcuts ----
+  document.addEventListener('keydown', function (event) {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+
+    var target = event.target;
+    var closest = target && typeof target.closest === 'function' ? function (selector) { return target.closest(selector); } : function () { return null; };
+    if (closest('input, textarea, select, [contenteditable="true"], [contenteditable=""]')) return;
+
+    var key = event.key;
+    var isSpace = key === ' ' || key === 'Spacebar' || key === 'Space';
+    var nativeControl = closest('button, a, summary, input, select, textarea');
+
+    if (isSpace) {
+      if (nativeControl) return;
+      event.preventDefault();
+      if (!event.repeat) togglePlay();
+      return;
+    }
+
+    if (key === 'k' || key === 'K') {
+      event.preventDefault();
+      if (!event.repeat) togglePlay();
+    } else if (key === 'r' || key === 'R') {
+      event.preventDefault();
+      if (!event.repeat) replay();
+    } else if (key === 'ArrowLeft') {
+      event.preventDefault();
+      stepFrame(-1);
+    } else if (key === 'ArrowRight') {
+      event.preventDefault();
+      stepFrame(1);
+    } else if (key === '[') {
+      event.preventDefault();
+      if (!event.repeat) selectClip(selected - 1);
+    } else if (key === ']') {
+      event.preventDefault();
+      if (!event.repeat) selectClip(selected + 1);
+    } else if (key === '1') {
+      setSpeed(0.25);
+    } else if (key === '2') {
+      setSpeed(0.5);
+    } else if (key === '3') {
+      setSpeed(1);
+    }
+  });
+
+  // ---- Initialize ----
+  buildCards();
+  setSpeed(1);
+  selectClip(0);
+})();
+</script>
+</body>
+</html>
